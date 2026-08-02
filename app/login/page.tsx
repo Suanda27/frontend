@@ -91,13 +91,12 @@ function PremiumRoleDropdown({
     <div className="relative w-full" ref={dropdownRef}>
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full h-14 rounded-2xl border-2 flex items-center justify-between px-4 cursor-pointer transition-all duration-300 ${
-          isOpen
+        className={`w-full h-14 rounded-2xl border-2 flex items-center justify-between px-4 cursor-pointer transition-all duration-300 ${isOpen
             ? "border-navy-600 bg-white ring-4 ring-navy-600/10 shadow-lg shadow-navy-600/5"
             : selectedRole
-            ? `border-slate-200 bg-white shadow-sm hover:border-slate-300`
-            : "border-slate-200 bg-white shadow-sm hover:border-slate-300"
-        }`}
+              ? `border-slate-200 bg-white shadow-sm hover:border-slate-300`
+              : "border-slate-200 bg-white shadow-sm hover:border-slate-300"
+          }`}
       >
         {selectedRole ? (
           <div className="flex items-center gap-3">
@@ -151,14 +150,12 @@ function PremiumRoleDropdown({
                     onChange(role.id as Role);
                     setIsOpen(false);
                   }}
-                  className={`relative flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-all duration-300 ${
-                    isSelected ? role.bgActive : role.bgHover
-                  }`}
+                  className={`relative flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-all duration-300 ${isSelected ? role.bgActive : role.bgHover
+                    }`}
                 >
                   <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center bg-white shadow-sm transition-transform duration-300 ${
-                      isSelected ? "scale-110" : "scale-100"
-                    } ${role.color}`}
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center bg-white shadow-sm transition-transform duration-300 ${isSelected ? "scale-110" : "scale-100"
+                      } ${role.color}`}
                   >
                     <role.icon className="w-5 h-5" />
                   </div>
@@ -210,7 +207,7 @@ export default function LoginPage() {
       return;
     }
     if (!identifier.trim()) {
-      setError("NIM atau NIK tidak boleh kosong.");
+      setError("NIM atau NIK tidak boleh kosong."); ``
       return;
     }
     if (!password) {
@@ -250,7 +247,7 @@ export default function LoginPage() {
         className="w-full max-w-[440px] relative z-10"
       >
         <div className="bg-white/95 backdrop-blur-3xl rounded-[2rem] shadow-2xl shadow-black/40 border border-white/20 p-8 sm:p-10">
-          
+
           {/* Header */}
           <div className="text-center mb-8">
             <motion.div
@@ -288,7 +285,7 @@ export default function LoginPage() {
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-6">
-            
+
             {/* Role Custom Dropdown */}
             <div className="space-y-2">
               <Label className="text-xs font-semibold text-muted-text uppercase tracking-widest font-data">

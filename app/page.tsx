@@ -88,11 +88,10 @@ function Navbar() {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "bg-white/70 backdrop-blur-2xl shadow-[0_1px_40px_rgba(15,42,74,0.06)] border-b border-slate-200/60"
-            : "bg-transparent"
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled
+          ? "bg-white/70 backdrop-blur-2xl shadow-[0_1px_40px_rgba(15,42,74,0.06)] border-b border-slate-200/60"
+          : "bg-transparent"
+          }`}
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
@@ -117,11 +116,10 @@ function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className={`px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300 ${
-                    scrolled
-                      ? "text-muted-text hover:text-navy-900 hover:bg-navy-100/60"
-                      : "text-white/70 hover:text-white hover:bg-white/10"
-                  }`}
+                  className={`px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300 ${scrolled
+                    ? "text-muted-text hover:text-navy-900 hover:bg-navy-100/60"
+                    : "text-white/70 hover:text-white hover:bg-white/10"
+                    }`}
                 >
                   {link.label}
                 </a>
@@ -133,11 +131,10 @@ function Navbar() {
               <Button
                 variant="ghost"
                 onClick={() => router.push("/login")}
-                className={`rounded-xl text-sm font-medium transition-all duration-300 ${
-                  scrolled
-                    ? "text-navy-900 hover:bg-navy-100/60"
-                    : "text-white/80 hover:text-white hover:bg-white/10"
-                }`}
+                className={`rounded-xl text-sm font-medium transition-all duration-300 ${scrolled
+                  ? "text-navy-900 hover:bg-navy-100/60"
+                  : "text-white/80 hover:text-white hover:bg-white/10"
+                  }`}
               >
                 Masuk
               </Button>
@@ -153,9 +150,8 @@ function Navbar() {
             {/* Mobile toggle */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className={`lg:hidden w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
-                scrolled ? "text-navy-900 hover:bg-navy-100" : "text-white hover:bg-white/10"
-              }`}
+              className={`lg:hidden w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${scrolled ? "text-navy-900 hover:bg-navy-100" : "text-white hover:bg-white/10"
+                }`}
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
