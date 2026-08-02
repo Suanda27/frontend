@@ -207,7 +207,7 @@ export default function LoginPage() {
       return;
     }
     if (!identifier.trim()) {
-      setError("NIM atau NIK tidak boleh kosong."); ``
+      setError("NIM atau NIK tidak boleh kosong.");
       return;
     }
     if (!password) {
@@ -216,10 +216,37 @@ export default function LoginPage() {
     }
 
     setLoading(true);
-    // Mock login — simulate API call
-    await new Promise((res) => setTimeout(res, 1200));
-    setLoading(false);
-    router.push(`/${role}/dashboard`);
+    
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ identifier, password }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.message || "Gagal masuk. Periksa kembali kredensial Anda.");
+        setLoading(false);
+        return;
+      }
+
+      // Check if chosen role matches actual user role
+      if (data.user.role !== role) {
+        setError("Role yang dipilih tidak sesuai dengan akun Anda.");
+        setLoading(false);
+        // We still log them out in backend implicitly since we redirect away,
+        // but it's better to log them out or just rely on middleware
+        await fetch("/api/auth/logout", { method: "POST" });
+        return;
+      }
+
+      router.push(`/${role}/dashboard`);
+    } catch (err) {
+      setError("Terjadi kesalahan pada server. Coba lagi nanti.");
+      setLoading(false);
+    }
   };
 
   return (

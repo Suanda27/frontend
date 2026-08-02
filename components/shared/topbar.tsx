@@ -28,6 +28,15 @@ export function Topbar({
   const pathname = usePathname();
   const router = useRouter();
 
+  const handleLogout = async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } catch (e) {
+      console.error(e);
+    }
+    router.push("/login");
+  };
+
   // Generate breadcrumb from pathname
   const segments = pathname.split("/").filter(Boolean);
   const breadcrumbs = segments.map((seg, i) => ({
@@ -110,8 +119,8 @@ export function Topbar({
             <DropdownMenuItem>Pengaturan</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
-              onClick={() => router.push("/login")}
-              className="text-danger focus:text-danger"
+              onClick={handleLogout}
+              className="text-danger focus:text-danger cursor-pointer"
             >
               Logout
             </DropdownMenuItem>
